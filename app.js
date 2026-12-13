@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { profile, projects, samples, categories, skills, experience, certificates, socials, icons } = PORTFOLIO;
+  const { profile, projects, samples, categories, skills, experience, socials, icons } = PORTFOLIO;
   const root = document.documentElement;
   const byId = (id) => document.getElementById(id);
   let lang = root.lang;
@@ -12,8 +12,8 @@
       nav:'التنقل الرئيسي', home:'الرئيسية', openMenu:'افتح قائمة التنقل', closeMenu:'أغلق قائمة التنقل', switchLanguage:'Switch to English', light:'التبديل إلى الوضع الفاتح', dark:'التبديل إلى الوضع الداكن',
       about:['٠١ / نبذة', 'نبذة عني'], services:['٠٢ / الخدمات', 'كيف أساعدك؟'], skills:['٠٣ / المهارات', 'أدوات العمل'],
       projects:['٠٤ / معرض الأعمال', 'المشاريع', 'تصفّح الأعمال حسب مجالها.'], samples:['٠٥ / لقطات من العمل', 'نماذج Excel'],
-      experience:['٠٦ / المسار المهني', 'الخبرة العملية'], certificates:['٠٧ / التعلّم', 'الشهادات والدورات'], contact:['٠٨ / التواصل', 'هل لديك ملف Excel يحتاج إلى ترتيب؟', 'تواصل معي وأخبرني بما تحتاجه.'],
-      disciplines:['Microsoft Excel', 'إدخال البيانات', 'المحاسبة'], all:'الكل', filter:'تصفية المشاريع حسب التصنيف', projectEmpty:'لم تُضف مشاريع إلى المعرض بعد.', filterEmpty:'لا توجد مشاريع في هذا التصنيف.', samplesEmpty:'لم تُضف صور من أعمال Excel بعد.', experienceEmpty:'لم تُضف خبرات بعد.', certificatesEmpty:'لم تُضف شهادات أو دورات بعد.', contactsEmpty:'لم تُضف وسائل تواصل بعد.',
+      experience:['٠٦ / المسار المهني', 'الخبرة العملية'], contact:['٠٨ / التواصل', 'هل لديك ملف Excel يحتاج إلى ترتيب؟', 'تواصل معي وأخبرني بما تحتاجه.'],
+      disciplines:['Microsoft Excel', 'إدخال البيانات', 'المحاسبة'], all:'الكل', filter:'تصفية المشاريع حسب التصنيف', projectEmpty:'لم تُضف مشاريع إلى المعرض بعد.', filterEmpty:'لا توجد مشاريع في هذا التصنيف.', samplesEmpty:'لم تُضف صور من أعمال Excel بعد.', experienceEmpty:'لم تُضف خبرات بعد.', contactsEmpty:'لم تُضف وسائل تواصل بعد.',
       sampleData:'بيانات توضيحية', portfolioDoc:'معرض الأعمال الكامل', download:'تنزيل PDF', illustrative:'الأسماء والأرقام في النماذج توضيحية.', portfolioPending:'ملف PDF لم يُضف بعد', backTop:'العودة إلى أعلى', view:'تفاصيل المشروع', viewImage:'تكبير الصورة', noImage:'لم تُضف صورة للمشروع بعد', close:'إغلاق', previous:'الصورة السابقة', next:'الصورة التالية', file:'فتح الملف', link:'زيارة الرابط', of:'من', imageError:'تعذّر عرض الصورة.', openExternal:'فتح الصورة بالحجم الأصلي',
     },
     en: {
@@ -21,8 +21,8 @@
       nav:'Main navigation', home:'Home', openMenu:'Open navigation menu', closeMenu:'Close navigation menu', switchLanguage:'التبديل إلى العربية', light:'Switch to light mode', dark:'Switch to dark mode',
       about:['01 / About', 'About me'], services:['02 / Services', 'How I can help'], skills:['03 / Skills', 'Tools of the trade'],
       projects:['04 / Portfolio', 'Projects', 'Browse projects by category.'], samples:['05 / Screenshots', 'Excel work samples'],
-      experience:['06 / Career', 'Experience'], certificates:['07 / Learning', 'Certificates'], contact:['08 / Contact', 'Need help with an Excel file?', 'Tell me what you need and how I can help.'],
-      disciplines:['Microsoft Excel', 'Data entry', 'Accounting'], all:'All', filter:'Filter projects by category', projectEmpty:'No projects have been added yet.', filterEmpty:'No projects in this category.', samplesEmpty:'No Excel work screenshots have been added yet.', experienceEmpty:'No experience has been added yet.', certificatesEmpty:'No certificates or courses have been added yet.', contactsEmpty:'No contact links have been added yet.',
+      experience:['06 / Career', 'Experience'], contact:['08 / Contact', 'Need help with an Excel file?', 'Tell me what you need and how I can help.'],
+      disciplines:['Microsoft Excel', 'Data entry', 'Accounting'], all:'All', filter:'Filter projects by category', projectEmpty:'No projects have been added yet.', filterEmpty:'No projects in this category.', samplesEmpty:'No Excel work screenshots have been added yet.', experienceEmpty:'No experience has been added yet.', contactsEmpty:'No contact links have been added yet.',
       sampleData:'Sample data', portfolioDoc:'Full portfolio', download:'Download PDF', illustrative:'Sample reports use illustrative names and figures.', portfolioPending:'PDF not added yet', backTop:'Back to top', view:'Project details', viewImage:'Enlarge image', noImage:'No project image added', close:'Close', previous:'Previous image', next:'Next image', file:'Open file', link:'Visit link', of:'of', imageError:'The image couldn’t be displayed.', openExternal:'Open image at full size',
     },
   };
@@ -260,7 +260,7 @@
       return el;
     }));
     setMenu(false); renderTheme(); renderHero();
-    for (const id of ['about','services','skills','projects','samples','experience','certificates','contact']) titleSection(id);
+    for (const id of ['about','services','skills','projects','samples','experience','contact']) titleSection(id);
     byId('about-body').replaceChildren(node('p','lead',profile.about),node('p','',profile.approach));
     byId('service-list').replaceChildren(...profile.services.map(({icon:glyph,title,description}) => {
       const card = node('article','card service-card'); card.append(badge(glyph),node('h3','',title),node('p','',description)); return card;
@@ -287,7 +287,6 @@
 
     byId('sample-list').replaceChildren(...(samples.length ? samples.map((item) => mediaCard(item,'samples')) : [empty(t('samplesEmpty'),'photo')]));
     byId('experience-list').replaceChildren(...(experience.length ? experience.map(careerCard) : [empty(t('experienceEmpty'),'brief')]));
-    byId('certificate-list').replaceChildren(...(certificates.length ? certificates.map(careerCard) : [empty(t('certificatesEmpty'),'award')]));
     const available = socials.filter(({url}) => validUrl(url,true));
     byId('social-list').replaceChildren(...(available.length ? available.map(({id,title,url}) => {
       const a = link(validUrl(url,true), title, 'social', Object.hasOwn(icons,id) ? id : 'grid'); a.append(icon('external')); return a;

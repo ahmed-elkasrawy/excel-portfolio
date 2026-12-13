@@ -4,7 +4,7 @@
 
 - **معاينة الموقع:** فك ضغط الحزمة، ثم افتح `index.html` في متصفح على الكمبيوتر. لو أردت معاينة عبر خادم محلي، افتح الطرفية داخل المجلد وشغّل `python -m http.server 8000` ثم افتح `http://localhost:8000`. لا تفتح `index.html` من داخل معاينة ملف ZIP. عند فتح الموقع مباشرة، افتح ملفات PDF من زر «فتح الملف» واحفظها من عارض PDF؛ يظهر زر التنزيل المباشر عند تشغيل الموقع عبر HTTP أو HTTPS.
 - **تعديل المحتوى:** افتح `guide-ar.html` في المتصفح. كل بيانات الموقع الأساسية في `data/`، والصور والمستندات داخل `assets/`.
-- **قبل النشر:** تأكد من الصورة، وروابط التواصل التي ترغب في نشرها، ومن أن المستندات والصور مصرح بمشاركتها. معاينات المشاريع الأربعة رسوم لتخطيط النماذج السابقة، وليست لقطات من ملفات عمل حقيقية. أُرفقت أربعة تقارير PDF وملف معرض الأعمال الكامل تحت `assets/projects/`. الأسماء والأرقام داخل النماذج توضيحية. صور العمل المنفصلة والشهادات لا تزال فارغة.
+- **قبل النشر:** تأكد من الصورة، وروابط التواصل التي ترغب في نشرها، ومن أن المستندات والصور مصرح بمشاركتها. معاينات المشاريع الأربعة رسوم لتخطيط النماذج السابقة، وليست لقطات من ملفات عمل حقيقية. أُرفقت أربعة تقارير PDF وملف معرض الأعمال الكامل تحت `assets/projects/`. الأسماء والأرقام داخل النماذج توضيحية. صور العمل المنفصلة لا تزال فارغة.
 
 ## Structure
 
@@ -17,11 +17,9 @@ app.js                 Rendering and interaction
  data/projects.js      Project categories, projects, and work screenshots
  data/skills.js        Skill groups
  data/experience.js    Experience entries
- data/certificates.js  Certificates and courses
  data/socials.js       Contact links
  assets/images/        Profile photo, icon, social preview
  assets/projects/      Project images, workbook/PDF attachments
- assets/certificates/  Certificate files
  assets/fonts/         Local fonts and licenses
  guide-ar.html     Arabic owner’s guide
 ```
