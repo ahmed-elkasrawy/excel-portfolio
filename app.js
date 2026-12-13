@@ -106,7 +106,7 @@
   function renderTheme() {
     const light = root.dataset.theme === 'light';
     labelButton(byId('theme'), t(light ? 'dark' : 'light'), light ? 'moon' : 'sun');
-    document.querySelector('meta[name="theme-color"]').content = light ? '#f4f7f2' : '#0c1413';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#f7f6f0' : '#0c1413';
   }
   function renderHero() {
     const lines = profile.nameLines?.[lang];
