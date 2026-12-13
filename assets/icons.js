@@ -23,6 +23,7 @@ PORTFOLIO.icons = {
   brief: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V4h8v3M3 12h18"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   linkedin: '<path d="M5 10v9M5 5v.1M10 19v-9m0 4a4 4 0 0 1 8 0v5"/>',
+  facebook: '<path d="M14 21v-8h3l.5-4H14V7.5c0-1 .4-1.5 1.5-1.5H18V3.3c-.8-.2-1.5-.3-2.5-.3C12.5 3 11 4.7 11 7.4V9H8v4h3v8"/>',
   whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.5 7.2L4 20l1.3-4.3A8 8 0 1 1 20 11.5Z"/><path d="M9 8c0 3 2 5 5 5l1-1m-6-4 1 1"/>',
   zoom: '<circle cx="10" cy="10" r="5"/><path d="m14 14 6 6m-13-10h6m-3-3v6"/>',
 };
