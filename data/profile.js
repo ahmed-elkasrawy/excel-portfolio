@@ -16,7 +16,7 @@ PORTFOLIO.profile = {
     en: 'I clean data, check figures, and use formulas and Pivot Tables to make spreadsheets easier to review and maintain.'
   },
   photo: '', // مثال لمسار صورتك: assets/images/profile.webp
-  portfolioFile: '', // مثال: assets/projects/portfolio.pdf
+  portfolioFile: 'assets/projects/portfolio.pdf',
   services: [
     { icon: 'clean', title: { ar: 'تنظيف وتنسيق بيانات Excel', en: 'Excel Data Cleaning & Formatting' }, description: { ar: 'إزالة التكرارات وتوحيد تنسيق الأعمدة لتسهيل الفرز والمراجعة.', en: 'Remove duplicates and standardize columns for easier sorting and review.' } },
     { icon: 'entry', title: { ar: 'إدخال بيانات احترافي', en: 'Professional Data Entry' }, description: { ar: 'إدخال البيانات بسرعة ودقة ومراجعتها قبل التسليم.', en: 'Enter data quickly and accurately, then check it before delivery.' } },

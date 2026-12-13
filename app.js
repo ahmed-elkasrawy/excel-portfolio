@@ -14,7 +14,7 @@
       projects:['٠٤ / معرض الأعمال', 'المشاريع', 'تصفّح الأعمال حسب مجالها.'], samples:['٠٥ / لقطات من العمل', 'نماذج Excel'],
       experience:['٠٦ / المسار المهني', 'الخبرة العملية'], certificates:['٠٧ / التعلّم', 'الشهادات والدورات'], contact:['٠٨ / التواصل', 'هل لديك ملف Excel يحتاج إلى ترتيب؟', 'تواصل معي وأخبرني بما تحتاجه.'],
       disciplines:['Microsoft Excel', 'إدخال البيانات', 'المحاسبة'], all:'الكل', filter:'تصفية المشاريع حسب التصنيف', projectEmpty:'لم تُضف مشاريع إلى المعرض بعد.', filterEmpty:'لا توجد مشاريع في هذا التصنيف.', samplesEmpty:'لم تُضف صور من أعمال Excel بعد.', experienceEmpty:'لم تُضف خبرات بعد.', certificatesEmpty:'لم تُضف شهادات أو دورات بعد.', contactsEmpty:'لم تُضف وسائل تواصل بعد.',
-      sampleData:'بيانات توضيحية', portfolioDoc:'ملف معرض الأعمال', portfolioPending:'ملف PDF لم يُضف بعد', backTop:'العودة إلى أعلى', view:'تفاصيل المشروع', viewImage:'تكبير الصورة', noImage:'لم تُضف صورة للمشروع بعد', close:'إغلاق', previous:'الصورة السابقة', next:'الصورة التالية', file:'فتح الملف', link:'زيارة الرابط', of:'من', imageError:'تعذّر عرض الصورة.', openExternal:'فتح الصورة بالحجم الأصلي',
+      sampleData:'بيانات توضيحية', portfolioDoc:'معرض الأعمال الكامل', download:'تنزيل PDF', illustrative:'الأسماء والأرقام في النماذج توضيحية.', portfolioPending:'ملف PDF لم يُضف بعد', backTop:'العودة إلى أعلى', view:'تفاصيل المشروع', viewImage:'تكبير الصورة', noImage:'لم تُضف صورة للمشروع بعد', close:'إغلاق', previous:'الصورة السابقة', next:'الصورة التالية', file:'فتح الملف', link:'زيارة الرابط', of:'من', imageError:'تعذّر عرض الصورة.', openExternal:'فتح الصورة بالحجم الأصلي',
     },
     en: {
       skip:'Skip to content', kicker:'Professional portfolio', work:'Explore my work', contactMe:'Get in touch', photo:'Profile photo not added', photoAlt:'Profile photo',
@@ -23,7 +23,7 @@
       projects:['04 / Portfolio', 'Projects', 'Browse projects by category.'], samples:['05 / Screenshots', 'Excel work samples'],
       experience:['06 / Career', 'Experience'], certificates:['07 / Learning', 'Certificates'], contact:['08 / Contact', 'Need help with an Excel file?', 'Tell me what you need and how I can help.'],
       disciplines:['Microsoft Excel', 'Data entry', 'Accounting'], all:'All', filter:'Filter projects by category', projectEmpty:'No projects have been added yet.', filterEmpty:'No projects in this category.', samplesEmpty:'No Excel work screenshots have been added yet.', experienceEmpty:'No experience has been added yet.', certificatesEmpty:'No certificates or courses have been added yet.', contactsEmpty:'No contact links have been added yet.',
-      sampleData:'Sample data', portfolioDoc:'Portfolio document', portfolioPending:'PDF not added yet', backTop:'Back to top', view:'Project details', viewImage:'Enlarge image', noImage:'No project image added', close:'Close', previous:'Previous image', next:'Next image', file:'Open file', link:'Visit link', of:'of', imageError:'The image couldn’t be displayed.', openExternal:'Open image at full size',
+      sampleData:'Sample data', portfolioDoc:'Full portfolio', download:'Download PDF', illustrative:'Sample reports use illustrative names and figures.', portfolioPending:'PDF not added yet', backTop:'Back to top', view:'Project details', viewImage:'Enlarge image', noImage:'No project image added', close:'Close', previous:'Previous image', next:'Next image', file:'Open file', link:'Visit link', of:'of', imageError:'The image couldn’t be displayed.', openExternal:'Open image at full size',
     },
   };
   const text = (value) => typeof value === 'string' ? value : (value?.[lang] || value?.ar || value?.en || '');
@@ -63,6 +63,12 @@
     if (newTab && !url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     if (glyph) a.append(icon(glyph));
     a.append(node('span', '', label));
+    return a;
+  }
+  function downloadPDF(url) {
+    if (location.protocol === 'file:' || !/^(?:\.\/)?assets\//.test(url) || !/\.pdf$/i.test(url)) return null;
+    const a = link(url, t('download'), 'btn ghost', 'folder', false);
+    a.download = '';
     return a;
   }
   function image(src, alt, lazy = true) {
@@ -212,7 +218,13 @@
     }
     const actions = node('div','actions');
     if (validUrl(item.url)) actions.append(link(validUrl(item.url),t('link'),'btn ghost','external'));
-    if (validUrl(item.file)) actions.append(link(validUrl(item.file),t('file'),'btn ghost','folder'));
+    const file = validUrl(item.file);
+    if (file) {
+      actions.append(link(file,t('file'),'btn ghost','external'));
+      const download = downloadPDF(file);
+      if (download) actions.append(download);
+    }
+
     if (actions.children.length) body.append(actions);
     dialog.showModal(); dialog.scrollTop = 0; dialog.querySelector('[data-close]').focus();
   }
@@ -259,7 +271,20 @@
     renderProjects();
     const pdfArea = byId('portfolio-pdf');
     const pdf = validUrl(profile.portfolioFile);
-    pdfArea.replaceChildren(pdf ? link(pdf,t('portfolioDoc'),'btn ghost','folder') : empty(t('portfolioDoc') + ': ' + t('portfolioPending'),'folder'));
+    pdfArea.replaceChildren();
+    if (pdf) {
+      const panel = node('div','pdf-panel');
+      const summary = node('div');
+      summary.append(node('h3','',t('portfolioDoc')),node('p','',t('illustrative')));
+      const actions = node('div','actions');
+      actions.append(link(pdf,t('file'),'btn ghost','external'));
+      const download = downloadPDF(pdf);
+      if (download) actions.append(download);
+      panel.append(summary,actions); pdfArea.append(panel);
+    } else {
+      pdfArea.append(empty(t('portfolioDoc') + ': ' + t('portfolioPending'),'folder'));
+    }
+
     byId('sample-list').replaceChildren(...(samples.length ? samples.map((item) => mediaCard(item,'samples')) : [empty(t('samplesEmpty'),'photo')]));
     byId('experience-list').replaceChildren(...(experience.length ? experience.map(careerCard) : [empty(t('experienceEmpty'),'brief')]));
     byId('certificate-list').replaceChildren(...(certificates.length ? certificates.map(careerCard) : [empty(t('certificatesEmpty'),'award')]));
