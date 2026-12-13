@@ -4,6 +4,6 @@ PORTFOLIO.socials = [
   { id: 'facebook', title: 'Facebook', url: '' },
   { id: 'instagram', title: 'Instagram', url: '' },
   { id: 'telegram', title: 'Telegram', url: '' },
-  { id: 'whatsapp', title: 'WhatsApp', url: 'https://wa.me/201113202780' },
+  { id: 'whatsapp', title: 'WhatsApp', url: 'https://wa.me/Elasrawy' },
   { id: 'mail', title: { ar: 'البريد الإلكتروني', en: 'Email' }, url: '' },
 ];
