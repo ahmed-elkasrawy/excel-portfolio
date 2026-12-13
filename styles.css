@@ -34,3 +34,8 @@ dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);b
 /* Decorative spreadsheet grid and formula cues: no images or network requests. */
 .hero{position:relative;isolation:isolate}.hero-backdrop{position:absolute;z-index:-1;inset-block:0 66px;inset-inline:0;pointer-events:none;overflow:hidden;color:var(--mark);opacity:.52;mask-image:linear-gradient(180deg,transparent 2%,#000 28%,#000 77%,transparent 99%);background-image:linear-gradient(90deg,color-mix(in srgb,var(--mark) 12%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--mark) 12%,transparent) 1px,transparent 1px);background-size:76px 45px;background-position:center center}.hero-backdrop svg{position:absolute;inset-inline-end:9%;inset-block-start:10%;width:clamp(110px,17vw,220px);height:auto;opacity:.24}.backdrop-cell{position:absolute;width:76px;height:45px;background:color-mix(in srgb,var(--mark) 13%,transparent);border:1px solid color-mix(in srgb,var(--mark) 32%,transparent)}.backdrop-cell-one{inset-block-start:24%;inset-inline-start:5%}.backdrop-cell-two{inset-block-end:14%;inset-inline-end:4%}.projects-section{background-image:linear-gradient(90deg,color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px);background-size:76px 45px;background-position:center center}
 @media(max-width:640px){.hero-backdrop{opacity:.39}.hero-backdrop svg{inset-block-start:4%}}
+
+/* نماذج Excel: عمودان على الشاشات الكبيرة لأن اللقطات عريضة */
+#sample-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sample-list .media-body .btn{margin-block-start:13px}
+@media(max-width:640px){#sample-list{grid-template-columns:1fr}}

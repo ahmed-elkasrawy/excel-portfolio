@@ -11,19 +11,19 @@
       skip:'تخطَ إلى المحتوى', kicker:'معرض أعمال مهني', work:'استعرض أعمالي', contactMe:'تواصل معي', photo:'لم تُضف صورة شخصية بعد', photoAlt:'الصورة الشخصية',
       nav:'التنقل الرئيسي', home:'الرئيسية', openMenu:'افتح قائمة التنقل', closeMenu:'أغلق قائمة التنقل', switchLanguage:'Switch to English', light:'التبديل إلى الوضع الفاتح', dark:'التبديل إلى الوضع الداكن',
       about:['٠١ / نبذة', 'نبذة عني'], services:['٠٢ / الخدمات', 'كيف أساعدك؟'], skills:['٠٣ / المهارات', 'أدوات العمل'],
-      projects:['٠٤ / معرض الأعمال', 'المشاريع', 'تصفّح الأعمال حسب مجالها.'], samples:['٠٥ / لقطات من العمل', 'نماذج Excel'],
+      projects:['٠٤ / معرض الأعمال', 'المشاريع', 'تصفّح الأعمال حسب مجالها.'], samples:['٠٥ / لقطات من العمل', 'نماذج Excel', 'ملفات Excel حقيقية بُنيت لهذا المعرض، والأسماء والأرقام توضيحية.'],
       experience:['٠٦ / المسار المهني', 'الخبرة العملية'], contact:['٠٨ / التواصل', 'هل لديك ملف Excel يحتاج إلى ترتيب؟', 'تواصل معي وأخبرني بما تحتاجه.'],
       disciplines:['Microsoft Excel', 'إدخال البيانات', 'المحاسبة'], all:'الكل', filter:'تصفية المشاريع حسب التصنيف', projectEmpty:'لم تُضف مشاريع إلى المعرض بعد.', filterEmpty:'لا توجد مشاريع في هذا التصنيف.', samplesEmpty:'لم تُضف صور من أعمال Excel بعد.', experienceEmpty:'لم تُضف خبرات بعد.', contactsEmpty:'لم تُضف وسائل تواصل بعد.',
-      sampleData:'بيانات توضيحية', portfolioDoc:'معرض الأعمال الكامل', download:'تنزيل PDF', illustrative:'الأسماء والأرقام في النماذج توضيحية.', portfolioPending:'ملف PDF لم يُضف بعد', backTop:'العودة إلى أعلى', view:'تفاصيل المشروع', viewImage:'تكبير الصورة', noImage:'لم تُضف صورة للمشروع بعد', close:'إغلاق', previous:'الصورة السابقة', next:'الصورة التالية', file:'فتح الملف', link:'زيارة الرابط', of:'من', imageError:'تعذّر عرض الصورة.', openExternal:'فتح الصورة بالحجم الأصلي',
+      sampleData:'بيانات توضيحية', portfolioDoc:'معرض الأعمال الكامل', download:'تنزيل PDF', downloadFile:'تنزيل ملف Excel', illustrative:'الأسماء والأرقام في النماذج توضيحية.', portfolioPending:'ملف PDF لم يُضف بعد', backTop:'العودة إلى أعلى', view:'تفاصيل المشروع', viewImage:'تكبير الصورة', noImage:'لم تُضف صورة للمشروع بعد', close:'إغلاق', previous:'الصورة السابقة', next:'الصورة التالية', file:'فتح الملف', link:'زيارة الرابط', of:'من', imageError:'تعذّر عرض الصورة.', openExternal:'فتح الصورة بالحجم الأصلي',
     },
     en: {
       skip:'Skip to content', kicker:'Professional portfolio', work:'Explore my work', contactMe:'Get in touch', photo:'Profile photo not added', photoAlt:'Profile photo',
       nav:'Main navigation', home:'Home', openMenu:'Open navigation menu', closeMenu:'Close navigation menu', switchLanguage:'التبديل إلى العربية', light:'Switch to light mode', dark:'Switch to dark mode',
       about:['01 / About', 'About me'], services:['02 / Services', 'How I can help'], skills:['03 / Skills', 'Tools of the trade'],
-      projects:['04 / Portfolio', 'Projects', 'Browse projects by category.'], samples:['05 / Screenshots', 'Excel work samples'],
+      projects:['04 / Portfolio', 'Projects', 'Browse projects by category.'], samples:['05 / Screenshots', 'Excel work samples', 'Real Excel workbooks built for this portfolio. Names and figures are illustrative.'],
       experience:['06 / Career', 'Experience'], contact:['08 / Contact', 'Need help with an Excel file?', 'Tell me what you need and how I can help.'],
       disciplines:['Microsoft Excel', 'Data entry', 'Accounting'], all:'All', filter:'Filter projects by category', projectEmpty:'No projects have been added yet.', filterEmpty:'No projects in this category.', samplesEmpty:'No Excel work screenshots have been added yet.', experienceEmpty:'No experience has been added yet.', contactsEmpty:'No contact links have been added yet.',
-      sampleData:'Sample data', portfolioDoc:'Full portfolio', download:'Download PDF', illustrative:'Sample reports use illustrative names and figures.', portfolioPending:'PDF not added yet', backTop:'Back to top', view:'Project details', viewImage:'Enlarge image', noImage:'No project image added', close:'Close', previous:'Previous image', next:'Next image', file:'Open file', link:'Visit link', of:'of', imageError:'The image couldn’t be displayed.', openExternal:'Open image at full size',
+      sampleData:'Sample data', portfolioDoc:'Full portfolio', download:'Download PDF', downloadFile:'Download Excel file', illustrative:'Sample reports use illustrative names and figures.', portfolioPending:'PDF not added yet', backTop:'Back to top', view:'Project details', viewImage:'Enlarge image', noImage:'No project image added', close:'Close', previous:'Previous image', next:'Next image', file:'Open file', link:'Visit link', of:'of', imageError:'The image couldn’t be displayed.', openExternal:'Open image at full size',
     },
   };
   const text = (value) => typeof value === 'string' ? value : (value?.[lang] || value?.ar || value?.en || '');
@@ -65,9 +65,9 @@
     a.append(node('span', '', label));
     return a;
   }
-  function downloadPDF(url) {
-    if (location.protocol === 'file:' || !/^(?:\.\/)?assets\//.test(url) || !/\.pdf$/i.test(url)) return null;
-    const a = link(url, t('download'), 'btn ghost', 'folder', false);
+  function downloadFile(url) {
+    if (location.protocol === 'file:' || !/^(?:\.\/)?assets\//.test(url) || !/\.(pdf|xlsx)$/i.test(url)) return null;
+    const a = link(url, t(/\.xlsx$/i.test(url) ? 'downloadFile' : 'download'), 'btn ghost', 'folder', false);
     a.download = '';
     return a;
   }
@@ -172,6 +172,11 @@
     body.append(node('h3','',item.title));
     if (item.description) body.append(node('p','',item.description));
     if (item.tools?.length) body.append(tags(item.tools));
+    if (type === 'samples') {
+      const sampleFile = validUrl(item.file);
+      const sampleDownload = sampleFile && downloadFile(sampleFile);
+      if (sampleDownload) body.append(sampleDownload);
+    }
     if (type === 'projects') {
       const btn = node('button','btn ghost',t('view')); btn.type = 'button';
       btn.setAttribute('aria-label', t('view') + ': ' + text(item.title));
@@ -221,7 +226,7 @@
     const file = validUrl(item.file);
     if (file) {
       actions.append(link(file,t('file'),'btn ghost','external'));
-      const download = downloadPDF(file);
+      const download = downloadFile(file);
       if (download) actions.append(download);
     }
 
@@ -278,7 +283,7 @@
       summary.append(node('h3','',t('portfolioDoc')),node('p','',t('illustrative')));
       const actions = node('div','actions');
       actions.append(link(pdf,t('file'),'btn ghost','external'));
-      const download = downloadPDF(pdf);
+      const download = downloadFile(pdf);
       if (download) actions.append(download);
       panel.append(summary,actions); pdfArea.append(panel);
     } else {
