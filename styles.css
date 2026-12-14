@@ -1,6 +1,6 @@
 /* =========================================================
    Ahmed Elkasrawy — Excel portfolio
-   Light: deep green #0F3B2E · cream #F5F1E8 · orange #FF6A33
+   Light: deep green #0F3B2E · cream #F5F1E8 · orange #FF7A47
    Dark:  #0c1413 · panel #10201a · green #b8f5c8
    ========================================================= */
 
@@ -16,7 +16,7 @@
   --on-base-dim: rgba(245, 241, 232, .74);
   --on-alt: #0F3B2E;
   --on-alt-dim: rgba(15, 59, 46, .72);
-  --accent: #FF6A33;
+  --accent: #FF7A47;
   --accent-ink: #071F19;
   --line-base: rgba(245, 241, 232, .16);
   --line-alt: rgba(15, 59, 46, .16);
@@ -252,8 +252,8 @@ html[dir="rtl"] .hero__glow { inset: auto auto -34% -12%; }
 .hero__hello { display: flex; align-items: center; gap: .65em; font-size: clamp(.98rem, 1.3vw, 1.1rem); color: var(--on-base-dim); margin-bottom: .5em; }
 .hero__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: ping 2.6s infinite; }
 @keyframes ping {
-  0% { box-shadow: 0 0 0 0 rgba(255, 106, 51, .55); }
-  70%, 100% { box-shadow: 0 0 0 12px rgba(255, 106, 51, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 71, .55); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(255, 122, 71, 0); }
 }
 [data-theme="dark"] .hero__dot { animation-name: pingGreen; }
 @keyframes pingGreen {
@@ -753,8 +753,8 @@ html[dir="rtl"] .js .hero__role.is-in .hero__role-line { transform: scaleX(1); }
   .btn--primary:hover, .btn--primary:focus-visible { animation: btnBreathe 2.6s ease-in-out infinite; }
 }
 @keyframes btnBreathe {
-  0%, 100% { box-shadow: 0 8px 18px -10px rgba(255, 106, 51, .35); }
-  50% { box-shadow: 0 14px 30px -10px rgba(255, 106, 51, .60); }
+  0%, 100% { box-shadow: 0 8px 18px -10px rgba(255, 122, 71, .35); }
+  50% { box-shadow: 0 14px 30px -10px rgba(255, 122, 71, .60); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -774,3 +774,9 @@ html[dir="rtl"] .js .hero__role.is-in .hero__role-line { transform: scaleX(1); }
   .hero__dot, .portrait__badge, .scroll-cue__line::after { animation: none; }
   .scroll-cue__line::after { transform: translateY(0); opacity: .5; }
 }
+
+/* ---------- Orange text on cream sections (AA) ---------- */
+:root { --accent-alt: #C2410C; }
+[data-theme="dark"] { --accent-alt: var(--accent); }
+.card__eyebrow, .details__label, .section-head__num { color: var(--accent-alt); }
+.section--alt .pill:hover, .section--alt .tools__list li:hover { color: var(--accent-alt); border-color: var(--accent-alt); }
