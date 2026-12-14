@@ -5,7 +5,7 @@
 <ul>
 <li>افتح <code>data/profile.js</code>. عدّل <code>name</code> للاسم الكامل باللغتين، و<code>shortName</code> لاسم شريط التنقل، و<code>initials</code> للأحرف المختصرة. إذا غيّرت الاسم، عدّل <code>nameLines</code> لتحديد مكان تقسيمه على السطرين.</li>
 <li>عدّل <code>role</code> للمسمّى، و<code>tagline</code> للجملة الرئيسية، و<code>about</code> للنبذة، و<code>approach</code> لوصف طريقة عملك. <code>ar</code> للعربية، و<code>en</code> للإنجليزية.</li>
-<li>للصورة: ضع صورة مربعة باسم <code>profile.webp</code> داخل <code>assets/images/</code>، ثم غيّر <code>photo: ''</code> إلى <code>photo: 'assets/images/profile.webp'</code>. اختر صورة واضحة، ويفضّل أن تكون WebP وبعرض ٨٠٠ بكسل أو أقل. إذا تركت القيمة فارغة، تظهر الأحرف المختصرة بدل الصورة.</li>
+<li>للصورة: الصورة الحالية <code>assets/images/ahmed.jpg</code> ومربعة، ويشير إليها الحقل <code>photo</code> في <code>data/profile.js</code>. لتغييرها استبدل الملف بنفس الاسم <code>ahmed.jpg</code> (يفضّل مربعة وبعرض ٨٠٠ إلى ١٢٠٠ بكسل). تظهر في الإطار المقوّس في الوضع الفاتح، وداخل لوحة الشيت في الوضع الغامق.</li>
 <li>عدّل بطاقات <code>services</code> في الملف نفسه. كل بطاقة لها <code>title</code> و<code>description</code> باللغتين، و<code>icon</code> لاختيار الأيقونة. يمكنك نسخ بطاقة موجودة وتغيير نصوصها أو حذفها بالكامل.</li>
 <li>لتغيير نص معاينة المشاركة في التطبيقات التي لا تشغّل JavaScript، حدّث أيضًا <code>&lt;title&gt;</code> ووسوم <code>description</code> و<code>og:title</code> و<code>og:description</code> في <code>index.html</code>. إذا غيّرت صورة المعاينة، استبدل <code>assets/images/social-card.png</code> بصورة بنسبة 1200×630 أو حدّث المقاسات في الوسوم معها.</li>
 </ul>
@@ -47,6 +47,7 @@
 <ul>
 <li><strong>نماذج العمل:</strong> في نفس الملف، أضف عنصرًا في <code>PORTFOLIO.samples</code> فيه <code>title</code> و<code>description</code> و<code>images</code> مثل بطاقة المشروع. ضع اللقطات وملفات Excel تحت <code>assets/samples/</code>، وأضف <code>file</code> بمسار الملف لو أردت أن يكون قابلًا للتنزيل من الموقع، مثل <code>assets/samples/your-sample.xlsx</code>. استعمل لقطات تستطيع مشاركتها دون كشف معلومات الغير، واكتب في <code>details</code> إن كانت الأسماء والأرقام توضيحية.</li>
 <li><strong>ملف معرض الأعمال:</strong> ضع النسخة الآمنة في <code>assets/projects/portfolio.pdf</code> واضبط <code>portfolioFile</code> في <code>data/profile.js</code> على هذا المسار. الملف الحالي مرفق باسم <code>portfolio.pdf</code>. يمكنك استبداله بنسخة آمنة بعد مراجعتها.</li>
+<li><strong>السيرة الذاتية:</strong> الملف <code>assets/CV.pdf</code> والحقل <code>cvFile</code> في <code>data/profile.js</code>. استبدل الملف بنفس الاسم لتحديث السيرة، أو اترك الحقل فارغًا فتُخفى البطاقة.</li>
 </ul>
 <h2>٣. المهارات والخبرة والتواصل</h2>
 <table>

@@ -10,7 +10,7 @@
 
 ```text
 index.html             Site entry point
-styles.css             Design, light/dark themes and responsive layouts
+styles.css             Design, light/dark themes, scroll reveals, responsive layouts
 preferences.js         Saved theme and language
 app.js                 Rendering and interaction
  data/profile.js       Personal information, photo, portfolio PDF, and services
@@ -20,6 +20,6 @@ app.js                 Rendering and interaction
  data/socials.js       Contact links
  assets/images/        Profile photo, icon, social preview
  assets/projects/      Project images, workbook/PDF attachments
- assets/fonts/         Local fonts and licenses
+ assets/fonts/         Local fonts (Poppins, Prata, Alexandria) and licence
  guide-ar.html     Arabic owner’s guide
 ```

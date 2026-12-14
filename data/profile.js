@@ -15,7 +15,8 @@ PORTFOLIO.profile = {
     ar: 'أنظّم البيانات، وأراجع الأرقام، وأربط الشيتات بالمعادلات والجداول المحورية لتسهيل المراجعة والمتابعة.',
     en: 'I clean data, check figures, and use formulas and Pivot Tables to make spreadsheets easier to review and maintain.'
   },
-  photo: 'https://elkasrawyahmed0-del.github.io/excel-portfolio/ec87b12f-c6fa-487d-a938-3604a81b66a0.jpeg',
+  photo: 'assets/images/ahmed.jpg',
+  cvFile: 'assets/CV.pdf',
   portfolioFile: 'assets/projects/portfolio.pdf',
   services: [
     { icon: 'clean', title: { ar: 'تنظيف وتنسيق بيانات Excel', en: 'Excel Data Cleaning & Formatting' }, description: { ar: 'إزالة التكرارات وتوحيد تنسيق الأعمدة لتسهيل الفرز والمراجعة.', en: 'Remove duplicates and standardize columns for easier sorting and review.' } },
